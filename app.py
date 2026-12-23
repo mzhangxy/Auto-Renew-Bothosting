@@ -717,8 +717,8 @@ def main():
                 page.wait_for_load_state("load", timeout=WAIT_TIMEOUT)
                 time.sleep(3)
 
-                # 预热重载: 牺牲首屏, 让 CF 建立状态后再操作 (提升 Turnstile 首次通过率)
-                _prime_turnstile(page)
+                # 注: bot-hosting 无需预热重载, 直接在当前页面操作
+                # (若首次 Turnstile 通过率下降, 可恢复 _prime_turnstile 调用)
 
                 # ---------- 第 1 步: 填邮箱并提交 ----------
                 if not _wait_email_step(page):
