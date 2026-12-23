@@ -717,8 +717,10 @@ def main():
                 page.wait_for_load_state("load", timeout=WAIT_TIMEOUT)
                 time.sleep(3)
 
-                # 注: bot-hosting 无需预热重载, 直接在当前页面操作
-                # (若首次 Turnstile 通过率下降, 可恢复 _prime_turnstile 调用)
+                # 预热重载: 让 CF 先建立挑战状态再操作
+                # 实测对照 (CI 51464053712 vs 51465239536): 有预热时两处 Turnstile 均首点通过;
+                # 去掉预热后登录页 Turnstile 需重试到第 3 次才通过, 故保留此步骤。
+                _prime_turnstile(page)
 
                 # ---------- 第 1 步: 填邮箱并提交 ----------
                 if not _wait_email_step(page):
